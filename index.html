@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درگاه پرداخت شاپرک - مایکت</title>
+    <style>
+        body {
+            font-family: 'Tahoma', sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .payment-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .header-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+        .amount-box {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .amount {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00a86b;
+        }
+        .amount-label {
+            font-size: 13px;
+            color: #777;
+            margin-top: 5px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 8px;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            box-sizing: border-box;
+            font-family: 'Tahoma', sans-serif;
+        }
+        .input-group input:focus {
+            outline: none;
+            border-color: #00a86b;
+        }
+        .btn-pay {
+            width: 100%;
+            padding: 14px;
+            background: #00a86b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: 'Tahoma', sans-serif;
+            margin-top: 10px;
+        }
+        .btn-pay:hover {
+            background: #008f5a;
+        }
+        .btn-cancel {
+            width: 100%;
+            padding: 12px;
+            background: white;
+            color: #e74c3c;
+            border: 1px solid #e74c3c;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            font-family: 'Tahoma', sans-serif;
+            margin-top: 10px;
+        }
+        .note {
+            font-size: 11px;
+            color: #999;
+            text-align: center;
+            margin-top: 15px;
+        }
+        .myket-logo {
+            font-weight: bold;
+            color: #007bff;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="payment-card">
+        <!-- هدر -->
+        <div class="header">
+            <div class="header-title">درگاه پرداخت اینترنتی آپ</div>
+            <div class="myket-logo">m مایکت</div>
+        </div>
+
+        <!-- مبلغ -->
+        <div class="amount-box">
+            <div class="amount">۳۹,۰۰۰ ریال</div>
+            <div class="amount-label">سی و نه هزار تومان</div>
+        </div>
+
+        <!-- فرم پرداخت -->
+        <form id="paymentForm">
+            <div class="input-group">
+                <label>شماره کارت</label>
+                <input type="text" placeholder="---- ---- ---- ----" maxlength="19" id="cardNumber">
+            </div>
+
+            <div class="input-group">
+                <label>رمز دوم (رمز پویا)</label>
+                <input type="password" placeholder="رمز دوم خود را وارد کنید" id="password">
+            </div>
+
+            <div class="input-group">
+                <label>کد امنیتی (CVV2)</label>
+                <input type="text" placeholder="۵ رقم آخر" maxlength="5" id="cvv2">
+            </div>
+
+            <div class="input-group">
+                <label>تاریخ انقضا</label>
+                <input type="text" placeholder="ماه / سال" id="expiry">
+            </div>
+
+            <button type="submit" class="btn-pay" id="payBtn">پرداخت ۳۹,۰۰۰ ریال</button>
+            <button type="button" class="btn-cancel" onclick="alert('پرداخت لغو شد.')">انصراف</button>
+        </form>
+
+        <div class="note">محصول: شب‌های مافیا (آنلاین)</div>
+    </div>
+
+    <script>
+        // اینجا کد ارسال به درگاه شاپرک قرار می‌گیره
+        document.getElementById('paymentForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // جلوگیری از رفرش صفحه
+
+            var cardNumber = document.getElementById('cardNumber').value;
+            var password = document.getElementById('password').value;
+
+            if (!cardNumber || !password) {
+                alert('لطفاً شماره کارت و رمز دوم را وارد کنید.');
+                return;
+            }
+
+            // شبیه‌سازی پرداخت
+            document.getElementById('payBtn').innerText = 'در حال اتصال به شاپرک...';
+            document.getElementById('payBtn').disabled = true;
+
+            setTimeout(function() {
+                alert('✅ پرداخت با موفقیت انجام شد!\n(شبیه‌سازی - پولی کسر نشد)');
+                document.getElementById('payBtn').innerText = 'پرداخت ۳۹,۰۰۰ ریال';
+                document.getElementById('payBtn').disabled = false;
+                
+                // در حالت واقعی، اینجا کاربر به صفحه موفقیت یا بازی هدایت میشه
+                // window.location.href = 'https://yourgame.com/success';
+            }, 2000);
+        });
+    </script>
+
+</body>
+</html># www.ir
